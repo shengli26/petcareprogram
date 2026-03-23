@@ -1,0 +1,9 @@
+{
+  "name": "pet-daily-care",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cat daily checkup and health analysis web app",
+  "scripts": {
+    "start": "node backend/server.js"
+  }
+}

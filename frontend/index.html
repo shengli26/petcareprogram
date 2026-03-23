@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>猫咪日常体检与数据分析</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">
+        <img
+          class="logo-img"
+          src="/images/aichongbao-logo.png"
+          alt="爱宠宝 Pet Health Check"
+        />
+      </div>
+      <nav>
+        <button class="nav-btn active" data-tab="profiles">档案</button>
+        <button class="nav-btn" data-tab="checkup">体检</button>
+        <button class="nav-btn" data-tab="report">报告</button>
+        <button class="nav-btn" data-tab="settings">设置</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="profiles" class="tab active">
+        <div class="section-head">
+          <h2>猫咪档案</h2>
+          <button id="refreshCatsBtn" class="btn-text">刷新</button>
+        </div>
+        <div id="catCards" class="cards"></div>
+        <form id="catForm" class="card form-card">
+          <h3>添加新猫咪</h3>
+          <div class="grid-2">
+            <label>姓名<input name="name" required /></label>
+            <label>品种<input name="breed" placeholder="如：布偶/美短/折耳" /></label>
+            <label>品种类型
+              <select name="breedType">
+                <option value="pure">纯种</option>
+                <option value="mixed">混血</option>
+              </select>
+            </label>
+            <label>性别
+              <select name="sex">
+                <option value="female">母</option>
+                <option value="male">公</option>
+                <option value="unknown">未知</option>
+              </select>
+            </label>
+            <label>是否绝育
+              <select name="neutered">
+                <option value="true">是</option>
+                <option value="false">否</option>
+              </select>
+            </label>
+            <label>出生日期<input name="birthDate" type="date" /></label>
+          </div>
+          <label>疫苗史<textarea name="vaccineHistory"></textarea></label>
+          <label>驱虫史<textarea name="dewormingHistory"></textarea></label>
+          <label>既往病史<textarea name="medicalHistory"></textarea></label>
+          <button class="btn-main" type="submit">保存档案</button>
+        </form>
+      </section>
+
+      <section id="checkup" class="tab">
+        <div class="section-head">
+          <h2>体检数据录入</h2>
+          <div id="selectedCatHint"></div>
+        </div>
+        <div class="split">
+          <aside id="selectedCatInfo" class="card side-panel">请先在档案页选择一只猫咪</aside>
+          <form id="recordForm" class="card form-card">
+            <div class="grid-2">
+              <label>记录时间<input name="recordTime" type="datetime-local" /></label>
+              <label>体重 (kg)<input name="weight" type="number" step="0.01" /></label>
+              <label>体温 (℃)<input name="temperature" type="number" step="0.1" /></label>
+              <label>心率 (次/分)<input name="heartRate" type="number" /></label>
+              <label>呼吸频率 (次/分)<input name="respirationRate" type="number" /></label>
+              <label>饮水量 (ml)<input name="waterIntake" type="number" /></label>
+              <label>进食量 (g)<input name="foodIntake" type="number" /></label>
+              <label>排便状态
+                <select name="stoolStatus">
+                  <option>正常</option>
+                  <option>软便</option>
+                  <option>腹泻</option>
+                  <option>便秘</option>
+                </select>
+              </label>
+              <label>WBC (x10^9/L)<input name="wbc" type="number" step="0.1" /></label>
+              <label>ALT (U/L)<input name="alt" type="number" step="0.1" /></label>
+              <label>血糖 (mmol/L)<input name="glucose" type="number" step="0.1" /></label>
+            </div>
+            <label>行为异常<textarea name="symptomNote" placeholder="如：频繁舔爪、精神萎靡"></textarea></label>
+            <button class="btn-main" type="submit">提交体检记录</button>
+            <p class="note">超出参考值会在记录中标红，建议结合趋势综合判断。</p>
+          </form>
+        </div>
+      </section>
+
+      <section id="report" class="tab">
+        <div class="section-head">
+          <h2>数据分析与报告</h2>
+          <div class="actions">
+            <select id="rangeSelect">
+              <option value="week">最近一周</option>
+              <option value="month" selected>最近一月</option>
+              <option value="quarter">最近一季度</option>
+              <option value="year">最近一年</option>
+            </select>
+            <button id="loadAnalysisBtn" class="btn-text">筛选时间</button>
+            <button id="exportPdfBtn" class="btn-main">导出报告</button>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <canvas id="trendChart"></canvas>
+        </div>
+        <div id="alerts" class="card"></div>
+        <div id="reportPanel" class="card report-text"></div>
+      </section>
+
+      <section id="settings" class="tab">
+        <h2>设置</h2>
+        <div class="card">
+          <p>提醒与备份（MVP 占位）</p>
+          <p>后续可接入：微信/短信提醒、Excel 导入导出、云端同步。</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
